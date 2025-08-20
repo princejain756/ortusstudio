@@ -1,19 +1,21 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import SectionBackground from "@/components/ui/section-background";
+import ContactPopup from "./ContactPopup";
 
 const contactInfo = [
   {
     icon: Phone,
-    label: "Alka NakhAt",
+    label: "Alka Nakhat",
     value: "+91 91630 48370",
     href: "tel:+919163048370",
   },
   {
     icon: Phone,
-    label: "Rishi NakhAt",
+    label: "Rishi Nakhat",
     value: "+91 93311 13886",
     href: "tel:+919331113886",
   },
@@ -34,10 +36,18 @@ const contactInfo = [
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const [showContactPopup, setShowContactPopup] = useState(false);
+  const [contactType, setContactType] = useState<'call' | 'whatsapp'>('whatsapp');
+
+  const handleContactClick = (type: 'call' | 'whatsapp') => {
+    setContactType(type);
+    setShowContactPopup(true);
+  };
 
   return (
-    <section id="contact" ref={ref} className="py-20 px-6 bg-background">
-      <div className="max-w-7xl mx-auto">
+    <SectionBackground variant="medium">
+      <section id="contact" ref={ref} className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -118,7 +128,7 @@ const ContactSection = () => {
                 variant="whatsapp" 
                 size="lg" 
                 className="w-full"
-                onClick={() => window.open('https://wa.me/919361048370', '_blank')}
+                onClick={() => handleContactClick('whatsapp')}
               >
                 <MessageCircle className="w-5 h-5" />
                 Chat with us on WhatsApp
@@ -146,7 +156,15 @@ const ContactSection = () => {
           </motion.div>
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={showContactPopup}
+        onClose={() => setShowContactPopup(false)}
+        contactType={contactType}
+      />
+    </SectionBackground>
   );
 };
 

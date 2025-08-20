@@ -2,10 +2,19 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone } from "lucide-react";
+import ContactPopup from "./ContactPopup";
 
 const PremiumNavigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showContactPopup, setShowContactPopup] = useState(false);
+  const [contactType, setContactType] = useState<'call' | 'whatsapp'>('call');
+
+  const handleContactClick = (type: 'call' | 'whatsapp') => {
+    setContactType(type);
+    setShowContactPopup(true);
+    setIsMobileMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,9 +60,9 @@ const PremiumNavigation = () => {
               <img
                 src="/lovable-uploads/bfb0b345-3b88-4a6d-8128-d222c4830151.png"
                 alt="Ortus Sstudio"
-                className="w-10 h-10"
+                className="w-12 h-12 md:w-14 md:h-14"
               />
-              <span className="text-xl font-heading font-bold text-gold">
+              <span className="text-2xl md:text-3xl font-heading font-bold text-gold">
                 Ortus Sstudio
               </span>
             </motion.div>
@@ -74,7 +83,7 @@ const PremiumNavigation = () => {
               <Button 
                 variant="luxury" 
                 size="sm"
-                onClick={() => window.open('https://wa.me/919361048370', '_blank')}
+                onClick={() => handleContactClick('call')}
               >
                 <Phone className="w-4 h-4" />
                 Call Now
@@ -128,7 +137,7 @@ const PremiumNavigation = () => {
               variant="luxury" 
               size="sm" 
               className="w-full mt-4"
-              onClick={() => window.open('https://wa.me/919361048370', '_blank')}
+              onClick={() => handleContactClick('call')}
             >
               <Phone className="w-4 h-4" />
               Call Now
@@ -136,6 +145,13 @@ const PremiumNavigation = () => {
           </div>
         </div>
       </motion.div>
+
+      {/* Contact Popup */}
+      <ContactPopup
+        isOpen={showContactPopup}
+        onClose={() => setShowContactPopup(false)}
+        contactType={contactType}
+      />
     </>
   );
 };

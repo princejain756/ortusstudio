@@ -2,14 +2,16 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import aboutImage from "@/assets/about-image.jpg";
+import SectionBackground from "@/components/ui/section-background";
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
-  <section id="about" ref={ref} className="py-20 px-6 gradient-subtle">
-      <div className="max-w-7xl mx-auto">
+    <SectionBackground variant="medium">
+      <section id="about" ref={ref} className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -74,7 +76,8 @@ const AboutSection = () => {
         </motion.div>
         </div>
       </div>
-    </section>
+      </section>
+    </SectionBackground>
   );
 };
 

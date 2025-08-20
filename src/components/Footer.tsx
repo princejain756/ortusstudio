@@ -64,9 +64,7 @@ const Footer = () => {
 
           <div className="border-t border-secondary-foreground/20 pt-8">
             <p className="text-secondary-foreground/60 text-sm flex items-center justify-center">
-              © {currentYear} Ortus Sstudio | Crafted with
-              <Heart className="w-4 h-4 text-red-500 mx-1 animate-pulse" />
-              Elegance in Bangalore
+              © {currentYear} Ortus Sstudio 
             </p>
           </div>
         </motion.div>

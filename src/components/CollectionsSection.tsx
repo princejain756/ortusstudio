@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import necklaceImage from "@/assets/necklace-hero.jpg";
 import earringsImage from "@/assets/earrings-collection.jpg";
 import braceletsImage from "@/assets/bracelets-collection.jpg";
+import SectionBackground from "@/components/ui/section-background";
 
 const collections = [
   {
@@ -29,8 +30,9 @@ const CollectionsSection = () => {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <section id="collections" ref={ref} className="py-20 px-6 bg-background">
-      <div className="max-w-7xl mx-auto">
+    <SectionBackground variant="subtle">
+      <section id="collections" ref={ref} className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -62,7 +64,7 @@ const CollectionsSection = () => {
                   alt={collection.title}
                   className="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
                 
                 {/* Floating Logo */}
                 <div className="absolute top-4 right-4 opacity-20 group-hover:opacity-40 transition-opacity">
@@ -74,31 +76,24 @@ const CollectionsSection = () => {
                 </div>
 
                 {/* Content Overlay */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                  <h3 className="text-2xl font-heading font-bold mb-2 text-gold">
+                <div className="absolute bottom-0 left-0 right-0 pb-8 px-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <h3 className="text-2xl font-heading font-bold mb-3 text-gold">
                     {collection.title}
                   </h3>
-                  <p className="text-sm opacity-90 mb-3">
+                  <p className="text-sm opacity-90 mb-4 leading-relaxed">
                     {collection.description}
                   </p>
                   <div className="w-12 h-0.5 bg-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
                 </div>
 
-                {/* Card Content */}
-                <div className="p-6 bg-gradient-card">
-                  <h3 className="text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-gold transition-colors">
-                    {collection.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    {collection.description}
-                  </p>
-                </div>
+
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+      </section>
+    </SectionBackground>
   );
 };
 
