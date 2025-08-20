@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import PremiumNavigation from "@/components/PremiumNavigation";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import CollectionsSection from "@/components/CollectionsSection";
@@ -27,6 +28,7 @@ const Index = () => {
 
   return (
     <main className="min-h-screen">
+      <PremiumNavigation />
       <HeroSection />
       <AboutSection />
       <CollectionsSection />

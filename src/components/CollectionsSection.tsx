@@ -56,26 +56,40 @@ const CollectionsSection = () => {
               transition={{ duration: 0.8, delay: index * 0.2 }}
               className="group cursor-pointer"
             >
-              <div className="relative overflow-hidden rounded-lg shadow-elegant hover-glow bg-card">
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl hover-glow bg-card transform hover:scale-[1.02] transition-all duration-500">
                 <img
                   src={collection.image}
                   alt={collection.title}
                   className="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <h3 className="text-xl font-heading font-semibold mb-2">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+                
+                {/* Floating Logo */}
+                <div className="absolute top-4 right-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                  <img
+                    src="/lovable-uploads/bfb0b345-3b88-4a6d-8128-d222c4830151.png"
+                    alt="Ortus Sstudio"
+                    className="w-8 h-8"
+                  />
+                </div>
+
+                {/* Content Overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <h3 className="text-2xl font-heading font-bold mb-2 text-gold">
                     {collection.title}
                   </h3>
-                  <p className="text-sm opacity-90">
+                  <p className="text-sm opacity-90 mb-3">
                     {collection.description}
                   </p>
+                  <div className="w-12 h-0.5 bg-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
                 </div>
-                <div className="p-6">
+
+                {/* Card Content */}
+                <div className="p-6 bg-gradient-card">
                   <h3 className="text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-gold transition-colors">
                     {collection.title}
                   </h3>
-                  <p className="text-muted-foreground">
+                  <p className="text-muted-foreground text-sm">
                     {collection.description}
                   </p>
                 </div>

@@ -31,6 +31,13 @@ const Footer = () => {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
+          <div className="flex justify-center mb-4">
+            <img
+              src="/lovable-uploads/bfb0b345-3b88-4a6d-8128-d222c4830151.png"
+              alt="Ortus Sstudio Logo"
+              className="w-16 h-16 animate-float"
+            />
+          </div>
           <h3 className="text-3xl font-heading font-bold text-gold mb-4">
             Ortus Sstudio
           </h3>

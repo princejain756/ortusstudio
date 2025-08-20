@@ -6,28 +6,36 @@ import necklaceHero from "@/assets/necklace-hero.jpg";
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
+      {/* Background with Enhanced Gradient Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url(${necklaceHero})`,
+          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(212,175,55,0.1) 30%, rgba(0,0,0,0.6) 100%), url(${necklaceHero})`,
         }}
       />
       
-      {/* Floating Particles */}
+      {/* Premium Golden Mesh Overlay */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-gold via-transparent to-gold animate-pulse"></div>
+      </div>
+      
+      {/* Enhanced Floating Particles */}
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(30)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-2 h-2 bg-gold rounded-full opacity-30"
+            className={`absolute rounded-full ${i % 3 === 0 ? 'w-3 h-3 bg-gold' : i % 3 === 1 ? 'w-2 h-2 bg-gold-light' : 'w-1 h-1 bg-white'} opacity-40`}
             animate={{
-              y: [-20, -100],
+              y: [-30, -120],
+              x: [0, Math.sin(i) * 50],
               opacity: [0, 1, 0],
+              scale: [0.8, 1.2, 0.8],
             }}
             transition={{
-              duration: 3,
+              duration: 4 + (i % 3),
               repeat: Infinity,
-              delay: i * 0.2,
+              delay: i * 0.15,
+              ease: "easeInOut",
             }}
             style={{
               left: `${Math.random() * 100}%`,
@@ -45,7 +53,13 @@ const HeroSection = () => {
           transition={{ duration: 0.8 }}
           className="mb-6"
         >
-          <Sparkles className="w-12 h-12 text-gold mx-auto mb-4 animate-sparkle" />
+          <div className="mb-8">
+            <img
+              src="/lovable-uploads/bfb0b345-3b88-4a6d-8128-d222c4830151.png"
+              alt="Ortus Sstudio Logo"
+              className="w-32 h-32 mx-auto mb-6 animate-float filter drop-shadow-2xl"
+            />
+          </div>
           <h1 className="text-6xl md:text-8xl font-heading font-bold text-white mb-4 tracking-tight">
             Ortus Sstudio
           </h1>
