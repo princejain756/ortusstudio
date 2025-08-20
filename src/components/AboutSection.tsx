@@ -28,8 +28,8 @@ const AboutSection = () => {
               every piece, ensuring each creation tells a story of elegance and refinement.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Discover our timeless creations curated by <strong className="text-gold">Alka NakhAt</strong> and 
-              <strong className="text-gold"> Rishi NakhAt</strong>, where every piece is a testament 
+              Discover our timeless creations curated by <strong className="text-gold">Alka Nakhat</strong> and 
+              <strong className="text-gold"> Rishi Nakhat</strong>, where every piece is a testament 
               to our commitment to excellence and artistry.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
