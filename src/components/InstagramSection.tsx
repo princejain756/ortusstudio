@@ -72,8 +72,7 @@ const InstagramSection = () => {
                 className="w-full text-lg py-6"
                 onClick={() => window.open('https://www.instagram.com/ortussstudio/', '_blank')}
               >
-                <Instagram className="w-6 h-6 mr-3" />
-                Follow @ortussstudio on Instagram
+                <Instagram className="w-6 h-6" />
               </Button>
 
               <p className="text-sm text-muted-foreground mt-4">
