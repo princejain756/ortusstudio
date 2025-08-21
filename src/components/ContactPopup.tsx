@@ -256,3 +256,4 @@ const ContactPopup = ({ isOpen, onClose, contactType }: ContactPopupProps) => {
 };
 
 export default ContactPopup;
+

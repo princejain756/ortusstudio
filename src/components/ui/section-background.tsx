@@ -57,3 +57,4 @@ const SectionBackground: React.FC<SectionBackgroundProps> = ({
 };
 
 export default SectionBackground;
+
