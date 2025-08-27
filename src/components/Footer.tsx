@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Instagram, MessageCircle, Mail, Heart } from "lucide-react";
+import footerImage from "@/assets/footer.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -23,7 +24,15 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-secondary text-secondary-foreground py-12 px-6">
+    <footer
+      className="text-secondary-foreground py-12 px-6 relative"
+      style={{
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${footerImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
