@@ -2,26 +2,26 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Sparkles } from "lucide-react";
-import necklaceImage from "@/assets/necklace-hero.jpg";
-import earringsImage from "@/assets/earrings-collection.jpg";
-import braceletsImage from "@/assets/bracelets-collection.jpg";
+import img2 from "@/assets/img2.jpg";
+import img3 from "@/assets/img3.jpg";
+import img4 from "@/assets/img4.jpg";
 import SectionBackground from "@/components/ui/section-background";
 
 const collections = [
   {
-    image: necklaceImage,
+    image: img4,
     title: "Royal Necklaces",
     description: "Exquisite necklaces that embody royal elegance",
   },
   {
-    image: earringsImage,
+    image: img3,
     title: "Exquisite Earrings",
     description: "Delicate earrings crafted with precision and care",
   },
   {
-    image: braceletsImage,
-    title: "Elegant Bracelets",
-    description: "Sophisticated bracelets for the modern connoisseur",
+    image: img2,
+    title: "Elegant Rings",
+    description: "Sophisticated rings for the modern connoisseur",
   },
 ];
 

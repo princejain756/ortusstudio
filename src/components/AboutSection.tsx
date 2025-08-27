@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import aboutImage from "@/assets/about-image.jpg";
+import aboutImage from "@/assets/about-image.png";
 import SectionBackground from "@/components/ui/section-background";
 
 const AboutSection = () => {

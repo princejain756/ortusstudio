@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Sparkles, Star } from "lucide-react";
-import necklaceHero from "@/assets/necklace-hero.jpg";
+import img1 from "@/assets/img1.jpg";
 import { useState } from "react";
 import ContactPopup from "./ContactPopup";
 
@@ -20,7 +20,7 @@ const HeroSection = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(212,175,55,0.1) 30%, rgba(0,0,0,0.6) 100%), url(${necklaceHero})`,
+          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(212,175,55,0.1) 30%, rgba(0,0,0,0.6) 100%), url(${img1})`,
         }}
       />
       
